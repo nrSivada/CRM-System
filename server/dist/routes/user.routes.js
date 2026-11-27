@@ -1,0 +1,11 @@
+import { Router } from "express";
+import { authenticate } from "../middleware/auth.middleware.js";
+import { authorizeRoles } from "../middleware/role.middleware.js";
+import { createSalesUser, getAllSalesUsers, changeSalesPassword, updateSalesStatus, } from "../controllers/user.controller.js";
+const router = Router();
+router.use(authenticate, authorizeRoles("SUPER_ADMIN"));
+router.post("/", createSalesUser);
+router.get("/", getAllSalesUsers);
+router.patch("/:id/password", changeSalesPassword);
+router.patch("/:id/status", updateSalesStatus);
+export default router;
