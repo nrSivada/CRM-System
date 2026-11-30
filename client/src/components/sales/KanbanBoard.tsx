@@ -11,9 +11,9 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { Calendar } from "@/components/ui/calendar";
-import {  Dialog,  DialogContent,  DialogDescription,  DialogFooter,  DialogHeader,  DialogTitle,} from "@/components/ui/dialog";
-import {  DropdownMenu,  DropdownMenuContent,  DropdownMenuRadioGroup,  DropdownMenuRadioItem,  DropdownMenuTrigger,} from "@/components/ui/dropdown-menu";
-import {  Popover,  PopoverContent,  PopoverTrigger,} from "@/components/ui/popover";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 
 type Status = "TODO" | "IN_PROGRESS" | "DONE";
@@ -28,6 +28,11 @@ type Todo = {
   dueDate?: string | null;
   owner?: { _id: string; name: string; email: string } | string;
   createdAt: string;
+};
+
+type Props = {
+  token: string | null;
+  showOwner?: boolean;
 };
 
 const COLUMNS: { id: Status; label: string }[] = [
@@ -507,22 +512,24 @@ function TodoDialog({
 
             <div className="flex gap-2">
               <Popover open={calendarOpen} onOpenChange={setCalendarOpen}>
-                <PopoverTrigger asChild>
-                  <Button
-                    id="todo-due"
-                    type="button"
-                    variant="outline"
-                    disabled={saving}
-                    className={cn(
-                      "w-full justify-start font-normal",
-                      !dueDate && "text-muted-foreground"
-                    )}
-                  >
-                    <CalendarDays className="mr-2 size-4" />
-                    {dueDate
-                      ? fromDateString(dueDate).toLocaleDateString()
-                      : "Pick a date"}
-                  </Button>
+                <PopoverTrigger
+                  id="todo-due"
+                  disabled={saving}
+                  render={
+                    <Button
+                      type="button"
+                      variant="outline"
+                      className={cn(
+                        "w-full justify-start font-normal",
+                        !dueDate && "text-muted-foreground"
+                      )}
+                    />
+                  }
+                >
+                  <CalendarDays className="mr-2 size-4" />
+                  {dueDate
+                    ? fromDateString(dueDate).toLocaleDateString()
+                    : "Pick a date"}
                 </PopoverTrigger>
 
                 <PopoverContent className="w-auto p-0" align="start">

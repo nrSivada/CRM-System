@@ -146,9 +146,9 @@ export default function LeadActivityDialog({
         <form onSubmit={handleSubmit}>
           <div className="space-y-5 px-6 py-5">
             <fieldset className="space-y-2">
-              <Label asChild>
-                <legend>Activity type</legend>
-              </Label>
+              <legend className="text-sm font-medium">
+                Activity type
+              </legend>
 
               <div
                 role="radiogroup"
