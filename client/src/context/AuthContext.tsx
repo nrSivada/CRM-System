@@ -1,4 +1,3 @@
-
 "use client";
 
 import {
@@ -8,6 +7,10 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { usePathname } from "next/navigation";
+
+// Route of your login page. Change this if your login page lives elsewhere.
+const LOGIN_PATH = "/login";
 
 export interface AuthUser {
   _id: string;
@@ -33,6 +36,8 @@ const AuthContext = createContext<AuthContextType | undefined>(
 );
 
 export function AuthProvider({ children }: AuthProviderProps) {
+  const pathname = usePathname();
+
   const [user, setUser] = useState<AuthUser | null>(null);
   const [token, setToken] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -53,6 +58,19 @@ export function AuthProvider({ children }: AuthProviderProps) {
 
     setIsLoading(false);
   }, []);
+
+  // Log out when the user lands on the login page (e.g. by clicking the
+  // browser's back arrow after logging in). Only runs when the route changes,
+  // so it doesn't interfere with the login itself.
+  useEffect(() => {
+    if (pathname === LOGIN_PATH) {
+      localStorage.removeItem("crm_token");
+      localStorage.removeItem("crm_user");
+
+      setUser(null);
+      setToken(null);
+    }
+  }, [pathname]);
 
   const setAuth = (user: AuthUser, token: string) => {
     localStorage.setItem("crm_token", token);
