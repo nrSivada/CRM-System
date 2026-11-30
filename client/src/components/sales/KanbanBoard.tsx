@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { CalendarDays, ChevronDown, Loader2, Plus, Trash2 } from "lucide-react";
+import { CalendarDays, ChevronDown, ListTodo, Loader2, Plus, Trash2 } from "lucide-react";
 
 import { apiRequest } from "@/lib/api";
 
@@ -11,7 +11,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { Calendar } from "@/components/ui/calendar";
-import {  Dialog,  DialogContent,  DialogFooter,  DialogHeader,  DialogTitle,} from "@/components/ui/dialog";
+import {  Dialog,  DialogContent,  DialogDescription,  DialogFooter,  DialogHeader,  DialogTitle,} from "@/components/ui/dialog";
 import {  DropdownMenu,  DropdownMenuContent,  DropdownMenuRadioGroup,  DropdownMenuRadioItem,  DropdownMenuTrigger,} from "@/components/ui/dropdown-menu";
 import {  Popover,  PopoverContent,  PopoverTrigger,} from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
@@ -330,7 +330,6 @@ export function KanbanBoard({ token, showOwner = false }: Props) {
                         )}
                       </div>
 
-                      {/* Mobile / touch friendly alternative to dragging */}
                       <OptionDropdown
                         value={todo.status}
                         onChange={(next) => moveTodo(todo._id, next)}
@@ -434,12 +433,29 @@ function TodoDialog({
 
   return (
     <Dialog open={open} onOpenChange={(next) => !saving && onOpenChange(next)}>
-      <DialogContent className="sm:max-w-md">
-        <DialogHeader>
-          <DialogTitle>{todo ? "Edit todo" : "New todo"}</DialogTitle>
+      <DialogContent className="gap-0 overflow-hidden border-2 border-blue-600 p-0 sm:max-w-md">
+        {/* Header */}
+        <DialogHeader className="border-b-2 bg-gradient-to-r from-blue-50 to-indigo-50 px-6 py-5 text-left">
+          <div className="flex items-center gap-3">
+            <div className="flex size-10 items-center justify-center rounded-xl border-2 border-blue-200 bg-background text-blue-600">
+              <ListTodo className="size-5" />
+            </div>
+
+            <div>
+              <DialogTitle className="text-lg text-blue-900">
+                {todo ? "Edit todo" : "New todo"}
+              </DialogTitle>
+
+              <DialogDescription>
+                {todo
+                  ? "Update the details of this todo."
+                  : "Add a new task to your board."}
+              </DialogDescription>
+            </div>
+          </div>
         </DialogHeader>
 
-        <div className="space-y-4">
+        <div className="space-y-4 px-6 py-5">
           <div className="space-y-2">
             <Label htmlFor="todo-title">Title</Label>
             <Input
@@ -543,7 +559,8 @@ function TodoDialog({
           )}
         </div>
 
-        <DialogFooter>
+        {/* Footer */}
+        <DialogFooter className="border-t-2 bg-muted/40 px-6 py-4 sm:justify-end">
           <Button
             variant="outline"
             onClick={() => onOpenChange(false)}
@@ -553,7 +570,11 @@ function TodoDialog({
           </Button>
 
           <Button onClick={handleSave} disabled={saving || !title.trim()}>
-            {saving && <Loader2 className="mr-2 size-4 animate-spin" />}
+            {saving ? (
+              <Loader2 className="mr-2 size-4 animate-spin" />
+            ) : (
+              <Plus className="mr-2 size-4" />
+            )}
             {todo ? "Save changes" : "Add todo"}
           </Button>
         </DialogFooter>

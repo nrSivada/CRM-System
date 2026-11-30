@@ -784,20 +784,24 @@ export default function SalesLeadsPage() {
           }
         }}
       >
+        {/* Outer frame: border + padding. overflow-visible lets the close button sit outside.
+            [&>button:last-child]:hidden hides the built-in close button. */}
         <DialogContent className="max-w-3xl gap-0 overflow-visible rounded-2xl border-2 border-blue-600 bg-background p-3 [&>button:last-child]:hidden">
+          {/* Close button inside the dialog, fixed in the top-right corner (does not scroll with the content) */}
           <Button
             type="button"
             variant="outline"
             size="icon"
             onClick={() => setDetailLead(null)}
-            className="absolute -top-12 right-0 rounded-full border-2 bg-background shadow-md"
+            className="absolute right-4 top-4 z-10 size-8 rounded-full border-2 bg-background shadow-md"
           >
             <X className="size-4" />
             <span className="sr-only">Close</span>
           </Button>
 
+          {/* Inner wrapper owns the scrolling, so content never overlaps the border */}
           <div className="max-h-[calc(100vh-8rem)] overflow-y-auto rounded-xl p-5">
-            <DialogHeader>
+            <DialogHeader className="pr-10">
               <DialogTitle>
                 {detailSections[detailSection].label} - {detailLead?.name}
               </DialogTitle>

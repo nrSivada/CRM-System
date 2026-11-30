@@ -4,7 +4,6 @@ import { useAuth } from "@/context/AuthContext";
 import { KanbanBoard } from "@/components/sales/KanbanBoard";
 
 export default function SalesTasksPage() {
-  // Adjust if your AuthContext exposes the role differently
   const { token, user } = useAuth();
 
   return (

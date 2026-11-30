@@ -9,7 +9,6 @@ import {
 } from "react";
 import { usePathname } from "next/navigation";
 
-// Route of your login page. Change this if your login page lives elsewhere.
 const LOGIN_PATH = "/login";
 
 export interface AuthUser {
@@ -59,9 +58,6 @@ export function AuthProvider({ children }: AuthProviderProps) {
     setIsLoading(false);
   }, []);
 
-  // Log out when the user lands on the login page (e.g. by clicking the
-  // browser's back arrow after logging in). Only runs when the route changes,
-  // so it doesn't interfere with the login itself.
   useEffect(() => {
     if (pathname === LOGIN_PATH) {
       localStorage.removeItem("crm_token");
