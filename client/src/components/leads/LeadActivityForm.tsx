@@ -124,8 +124,7 @@ export default function LeadActivityDialog({
         Log Activity
       </Button>
 
-      <DialogContent className="gap-0 overflow-hidden border-2 p-0 sm:max-w-lg">
-        {/* Header */}
+      <DialogContent className="gap-0 overflow-hidden border-2 border-blue-600 p-0 sm:max-w-lg">
         <DialogHeader className="border-b-2 bg-gradient-to-r from-blue-50 to-indigo-50 px-6 py-5 text-left">
           <div className="flex items-center gap-3">
             <div className="flex size-10 items-center justify-center rounded-xl border-2 border-blue-200 bg-background text-blue-600">
@@ -146,7 +145,6 @@ export default function LeadActivityDialog({
 
         <form onSubmit={handleSubmit}>
           <div className="space-y-5 px-6 py-5">
-            {/* Activity type */}
             <fieldset className="space-y-2">
               <Label asChild>
                 <legend>Activity type</legend>
@@ -201,7 +199,6 @@ export default function LeadActivityDialog({
               </div>
             </fieldset>
 
-            {/* Description */}
             <div className="space-y-2">
               <Label htmlFor="activityDescription">Description</Label>
 

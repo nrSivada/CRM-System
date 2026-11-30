@@ -88,7 +88,7 @@ export default function LeadActivitySection({
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 rounded-xl border-2  p-5">
       <div>
         <h2 className="text-lg font-semibold">
           Lead Activity

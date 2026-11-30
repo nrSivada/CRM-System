@@ -282,7 +282,6 @@ export const updateSalesUser = async (
       });
     }
 
-    // Deleted members keep their email reserved, so they are included here
     const emailOwner = await User.findOne({
       email: normalizedEmail,
       _id: { $ne: salesUser._id },

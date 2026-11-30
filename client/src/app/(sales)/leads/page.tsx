@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 
-import {  Search,  Users,  Trash2,  ChevronDown,  Check,  MoreHorizontal,  Activity,  CalendarClock,  Briefcase,  Pencil,  Plus} from "lucide-react";
+import {  Search,  Users,  Trash2,  ChevronDown,  Check,  MoreHorizontal,  Activity,  CalendarClock,  Briefcase,  Pencil,  Plus,  X} from "lucide-react";
 
 import { useAuth } from "@/context/AuthContext";
 import { apiRequest } from "@/lib/api";
@@ -784,32 +784,45 @@ export default function SalesLeadsPage() {
           }
         }}
       >
-        <DialogContent className="max-h-[85vh] max-w-3xl overflow-y-auto">
-          <DialogHeader>
-            <DialogTitle>
-              {detailSections[detailSection].label} - {detailLead?.name}
-            </DialogTitle>
+        <DialogContent className="max-w-3xl gap-0 overflow-visible rounded-2xl border-2 border-blue-600 bg-background p-3 [&>button:last-child]:hidden">
+          <Button
+            type="button"
+            variant="outline"
+            size="icon"
+            onClick={() => setDetailLead(null)}
+            className="absolute -top-12 right-0 rounded-full border-2 bg-background shadow-md"
+          >
+            <X className="size-4" />
+            <span className="sr-only">Close</span>
+          </Button>
 
-            <DialogDescription>
-              {detailSections[detailSection].description}
-            </DialogDescription>
-          </DialogHeader>
+          <div className="max-h-[calc(100vh-8rem)] overflow-y-auto rounded-xl p-5">
+            <DialogHeader>
+              <DialogTitle>
+                {detailSections[detailSection].label} - {detailLead?.name}
+              </DialogTitle>
 
-          {detailLead && (
-            <div>
-              {detailSection === "activity" && (
-                <LeadActivitySection leadId={detailLead._id} />
-              )}
+              <DialogDescription>
+                {detailSections[detailSection].description}
+              </DialogDescription>
+            </DialogHeader>
 
-              {detailSection === "followup" && (
-                <FollowUpSection leadId={detailLead._id} />
-              )}
+            {detailLead && (
+              <div>
+                {detailSection === "activity" && (
+                  <LeadActivitySection leadId={detailLead._id} />
+                )}
 
-              {detailSection === "deals" && (
-                <DealSection leadId={detailLead._id} canManage />
-              )}
-            </div>
-          )}
+                {detailSection === "followup" && (
+                  <FollowUpSection leadId={detailLead._id} />
+                )}
+
+                {detailSection === "deals" && (
+                  <DealSection leadId={detailLead._id} canManage />
+                )}
+              </div>
+            )}
+          </div>
         </DialogContent>
       </Dialog>
 

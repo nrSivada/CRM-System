@@ -122,12 +122,10 @@ export default function FollowUpSection({
     <div className="space-y-6">
       <div>
         <h2 className="text-lg font-semibold">
-          Follow-up Reminders
-        </h2>
+          Add Follow-Up here      
+           </h2>
 
-        <p className="text-sm text-muted-foreground">
-          Schedule and track your next interactions with this lead.
-        </p>
+        
       </div>
 
       {error && (
